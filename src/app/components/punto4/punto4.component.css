@@ -1,0 +1,114 @@
+.formulario-boleto, .lista-boletos, .resumen-ventas {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  label {
+    color:white;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  label.form-label { /* Más específico si usas Bootstrap */
+    color: white;
+  }
+  
+  .titulo-seccion-tabla {
+    color: white; /* Cambia este color al que desees */
+    /* Otros estilos si necesitas */
+  }
+  input[type="text"],
+  input[type="email"],
+  input[type="number"],
+  input[type="date"],
+  select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Para incluir padding en el width */
+  }
+  
+  button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  button:hover {
+    background-color: #0056b3;
+  }
+  
+  button:disabled {
+    background-color: #e78989;
+    cursor: not-allowed;
+  }
+  
+  .precio-final-label {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: green;
+    background-color: #e0ffe0;
+    padding: 5px 10px;
+    border-radius: 4px;
+    display: inline-block; /* Para que el fondo se ajuste al texto */
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+  }
+  
+  th {
+    background-color: #f2f2f2;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #f9f9f9;
+  }
+  
+  .alert {
+      padding: .375rem .75rem; /* Reducir padding */
+      margin-top: .25rem; /* Espacio arriba */
+      margin-bottom: 1rem;
+      border: 1px solid transparent;
+      border-radius: .25rem;
+      font-size: 0.8em; /* Letra más pequeña */
+  }
+  
+  .alert-danger {
+      color: #721c24;
+      background-color: #f8d7da;
+      border-color: #f5c6cb;
+  }
+  
+  hr {
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+  }
+  
+  ul {
+      list-style: none;
+      padding-left: 0;
+  }
+  li {
+      margin-bottom: 5px;
+  }
+  

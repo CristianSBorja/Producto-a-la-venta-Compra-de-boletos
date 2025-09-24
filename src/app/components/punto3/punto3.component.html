@@ -1,0 +1,48 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Juego del Ahorcadito</h2>
+
+  <!-- Sección de Información del Juego -->
+  <div class="text-center mb-3">
+    <!-- Muestra la categoría si existe en el servicio -->
+    <p *ngIf="ahorcadoService.categoria">Categoría: {{ ahorcadoService.categoria }}</p>
+    <!-- Muestra la imagen del ahorcado -->
+    <img [src]="imagenAhorcadoActual" alt="Estado del Ahorcado" class="ahorcado-image mb-2">
+    <!-- Muestra los intentos restantes -->
+    <p>Intentos restantes: {{ ahorcadoService.intentosRestantes }}</p>
+  </div>
+
+  <!-- Palabra Oculta -->
+  <div class="text-center mb-4">
+    <p class="palabra-oculta">{{ ahorcadoService.palabraOculta }}</p>
+  </div>
+
+  <!-- Teclado Virtual -->
+  <div class="teclado text-center">
+    <button class="btn btn-light m-1"
+            *ngFor="let letra of letrasAbecedario"
+            (click)="adivinarDesdeBoton(letra)"
+            [disabled]="fueLetraIngresada(letra) || ahorcadoService.juegoTerminado()"> <!-- Añadido el ">" aquí -->
+      {{ letra }}
+    </button>
+  </div>
+
+  <!-- Modal para Fin de Partida -->
+  <div *ngIf="mostrarModal" class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" style="background-color: rgba(0,0,0,0.5);">
+    <div class="modal-dialog modal-dialog-centered"> <!-- Centrado verticalmente -->
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Fin de la Partida</h5>
+          <!-- Botón para cerrar/reiniciar -->
+          <button type="button" class="btn-close" aria-label="Close" (click)="nuevaPartida()"></button>
+        </div>
+        <div class="modal-body text-center"> 
+          <p>{{ mensajeModal }}</p> 
+        </div>
+        <div class="modal-footer justify-content-center"> 
+          <button type="button" class="btn btn-primary" (click)="nuevaPartida()">Jugar de Nuevo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

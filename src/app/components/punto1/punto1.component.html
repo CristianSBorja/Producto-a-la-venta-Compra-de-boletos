@@ -1,0 +1,17 @@
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Ultimas Noticias</h2>
+  
+    <div class="card noticia-slider">
+      <img [src]="noticias[currentIndex].img" class="card-img-top" alt="{{ noticias[currentIndex].titulo }}">
+      <button class="btn btn-nav noticia-prev" (click)="retrocederNoticia()" aria-label="Noticia anterior">
+        <i class="bi bi-chevron-left"></i> 
+      </button>
+      <button class="btn btn-nav noticia-next" (click)="avanzarNoticia()" aria-label="Siguiente noticia">
+        <i class="bi bi-chevron-right"></i> 
+      </button>
+      <div class="card-body">
+        <h5 class="card-title">{{ noticias[currentIndex].titulo }}</h5>
+        <p class="card-text">{{ noticias[currentIndex].noticia }}</p>
+      </div>
+    </div>
+  </div>

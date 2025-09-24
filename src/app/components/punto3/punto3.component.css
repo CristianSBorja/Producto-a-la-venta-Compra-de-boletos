@@ -1,0 +1,10 @@
+.palabra-oculta {
+    font-size: 2.5rem; /* Tamaño de fuente ejemplo, puedes ajustarlo */
+    letter-spacing: 0.5em; /* Espaciado ejemplo */
+    font-weight: bold;
+}
+
+.ahorcado-image {
+    max-width: 500px; /* Ajusta según necesites */
+    height: auto;
+}

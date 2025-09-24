@@ -1,0 +1,140 @@
+<!-- c:/Users/lobo_/WEB2025/ANGULAR/tp3-angular2025/src/app/components/punto4/punto4.component.html -->
+<div class="container mt-4">
+  <h2>Registro de Venta de Boletos</h2>
+
+  <form #boletoForm="ngForm" (ngSubmit)="registrarVenta()">
+    <div class="row g-3">
+      <!-- Columna Izquierda -->
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label for="dni" class="form-label">DNI del Pasajero:</label>
+          <input type="text" id="dni" name="dni" class="form-control"
+                 [(ngModel)]="boletoActual.dni" required pattern="[0-9]{7,8}" #dniInput="ngModel">
+          <div *ngIf="dniInput.invalid && (dniInput.dirty || dniInput.touched)" class="text-danger mt-1">
+            <small *ngIf="dniInput.errors?.['required']">El DNI es obligatorio.</small>
+            <small *ngIf="dniInput.errors?.['pattern']">El DNI debe tener 7 u 8 dígitos numéricos.</small>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="precio" class="form-label">Precio Base del Boleto:</label>
+          <input type="number" id="precio" name="precio" class="form-control"
+                 [(ngModel)]="boletoActual.precio" required min="1" #precioInput="ngModel"
+                 (ngModelChange)="calcularYMostrarPrecioFinal()"> <!-- Llama al cálculo al cambiar -->
+          <div *ngIf="precioInput.invalid && (precioInput.dirty || precioInput.touched)" class="text-danger mt-1">
+            <small *ngIf="precioInput.errors?.['required']">El precio es obligatorio.</small>
+            <small *ngIf="precioInput.errors?.['min']">El precio debe ser mayor a 0.</small>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="categoria" class="form-label">Categoría del Pasajero:</label>
+          <select id="categoria" name="categoria" class="form-select"
+                  [(ngModel)]="boletoActual.categoriaTurista" required #categoriaInput="ngModel"
+                  (ngModelChange)="calcularYMostrarPrecioFinal()"> <!-- Llama al cálculo al cambiar -->
+            <option [ngValue]="null" disabled>Seleccione una categoría...</option> <!-- Opción por defecto -->
+            <option *ngFor="let cat of categorias" [ngValue]="cat.id">{{ cat.nombre }}</option>
+          </select>
+          <div *ngIf="categoriaInput.invalid && (categoriaInput.dirty || categoriaInput.touched)" class="text-danger mt-1">
+            <small *ngIf="categoriaInput.errors?.['required']">Debe seleccionar una categoría.</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha -->
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label for="fechaCompra" class="form-label">Fecha de Compra:</label>
+          <!-- Usamos un input tipo 'date' y manejamos el valor como string -->
+          <input type="date" id="fechaCompra" name="fechaCompra" class="form-control"
+                 [ngModel]="boletoActual.fechaCompra | date:'yyyy-MM-dd'"
+                 (ngModelChange)="onFechaChange($event)" required #fechaInput="ngModel">
+           <div *ngIf="fechaInput.invalid && (fechaInput.dirty || fechaInput.touched)" class="text-danger mt-1">
+             <small *ngIf="fechaInput.errors?.['required']">La fecha es obligatoria.</small>
+           </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email del Pasajero:</label>
+          <input type="email" id="email" name="email" class="form-control"
+                 [(ngModel)]="boletoActual.email" required email #emailInput="ngModel">
+          <div *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)" class="text-danger mt-1">
+            <small *ngIf="emailInput.errors?.['required']">El email es obligatorio.</small>
+            <small *ngIf="emailInput.errors?.['email']">Ingrese un formato de email válido.</small>
+          </div>
+        </div>
+
+        <!-- Mostrar Precio Final Calculado -->
+        <div class="mb-3" *ngIf="precioFinalCalculado !== null">
+          <label class="form-label">Precio Final Calculado:</label>
+          <p class="form-control-plaintext fw-bold">{{ precioFinalCalculado | currency:'ARS':'$' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-3">
+      <button type="submit" class="btn btn-primary" [disabled]="boletoForm.invalid">Registrar Venta</button>
+    </div>
+  </form>
+
+  <hr class="my-4">
+
+  <!-- Sección Lista de Boletos Vendidos con angular-datatables -->
+  <h3 class="titulo-seccion-tabla">Boletos Vendidos</h3>
+  <div *ngIf="boletosVendidos && boletosVendidos.length > 0; else noBoletos">
+    <table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" class="row-border hover table table-striped table-bordered">
+      <thead>
+        <tr>
+          <th>DNI</th>
+          <th>Precio Base</th>
+          <th>Categoría</th>
+          <th>Fecha Compra</th>
+          <th>Email</th>
+          <th>Precio Final</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let boleto of boletosVendidos">
+          <td>{{ boleto.dni }}</td>
+          <td>{{ boleto.precio | currency:'ARS':'$' }}</td>
+          <td>{{ getNombreCategoria(boleto.categoriaTurista) }}</td>
+          <td>{{ boleto.fechaCompra | date:'dd/MM/yyyy' }}</td>
+          <td>{{ boleto.email }}</td>
+          <!-- Calculamos el precio final aquí para mostrarlo -->
+          <td>{{ calcularPrecioFinalParaTabla(boleto) | currency:'ARS':'$' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #noBoletos>
+    <div class="alert alert-info" role="alert">
+      Aún no se han vendido boletos.
+    </div>
+  </ng-template>
+
+  <hr class="my-4">
+
+  <!-- Sección Resumen de Ventas -->
+  <h3 class="titulo-seccion-tabla">Resumen de Ventas por Categoría</h3>
+  <div *ngIf="objectKeys(resumenVentas).length > 0; else noResumen">
+    <ul class="list-group">
+      <li *ngFor="let key of objectKeys(resumenVentas)" class="list-group-item d-flex justify-content-between align-items-center">
+        <span>
+          <strong>{{ getNombreCategoriaPorKey(key) }}:</strong> <!-- Usar el nuevo helper -->
+          Cantidad: {{ resumenVentas[key].cantidad }}
+        </span>
+        <span class="badge bg-success rounded-pill">Total: {{ resumenVentas[key].total | currency:'ARS':'$' }}</span>
+      </li>
+    </ul>
+    <hr>
+    <div class="alert alert-success text-end" role="alert">
+      <h4>Total General: {{ totalGeneralVentas | currency:'ARS':'$' }}</h4>
+    </div>
+  </div>
+  <ng-template #noResumen>
+    <div class="alert alert-warning" role="alert">
+      No hay datos para mostrar en el resumen.
+    </div>
+  </ng-template>
+
+</div>

@@ -1,0 +1,59 @@
+/* Opcional: Estilos personalizados para el componente Punto1 */
+.card {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: rgba(196, 195, 195, 0.4);
+    color:black;
+    
+    
+  }
+  
+  .card-img-top {
+    max-height: 400px;
+    object-fit: cover;
+  }
+/* Estilos para el slider de noticias en punto1.component.css */
+
+.noticia-slider {
+  position: relative; /* Contenedor para los botones absolutos */
+  overflow: hidden; /* Para asegurar que nada se desborde si los botones son muy grandes */
+}
+
+.btn-nav {
+  position: absolute; /* Posicionamiento absoluto respecto a .noticia-slider */
+  top: 50%; /* Centrado vertical */
+  transform: translateY(-50%); /* Ajuste fino para centrado vertical exacto */
+  z-index: 10; /* Para que estén por encima de la imagen */
+
+  /* Estilos visuales para los botones */
+  background-color: rgba(0, 0, 0, 0.4); /* Fondo semi-transparente */
+  color: white;
+  border: none;
+  border-radius: 50%; /* Botones redondos */
+  width: 60px; /* Ancho del botón */
+  height: 60px; /* Alto del botón */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem; /* Tamaño del icono */
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+
+.btn-nav:hover {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.noticia-prev {
+  left: 15px; /* Distancia desde el borde izquierdo */
+}
+
+.noticia-next {
+  right: 15px; /* Distancia desde el borde derecho */
+}
+
+/* Si no usas iconos y quieres texto, puedes quitar el font-size del .btn-nav y añadir padding */
+/* Ejemplo si usaras texto:
+.btn-nav { padding: 8px 12px; width: auto; height: auto; border-radius: 0.25rem; } */

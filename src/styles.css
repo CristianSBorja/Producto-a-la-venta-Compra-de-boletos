@@ -1,0 +1,23 @@
+
+/* You can add global styles to this file, and also import other style files */
+body {
+    /* Define el degradado. La propiedad 'background' resetea otras propiedades
+     de fondo como background-color, asegurando que el degradado sea visible. */
+  background: linear-gradient(to right, #2718acfd, #978d8d);
+
+  /* Asegura que el body ocupe al menos toda la altura visible */
+  min-height: 100vh;
+
+  /* Resetea el margen por si acaso (aunque Bootstrap también lo hace) */
+  margin: 0;
+  }
+  
+  /* Opcionalmente, si quieres que el degradado ignore el padding/margin del body */
+  /* html {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: linear-gradient(to right, #74ebd5, #acb6e5);
+  } */

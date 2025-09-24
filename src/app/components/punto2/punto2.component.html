@@ -1,0 +1,80 @@
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Productos Nuevos</h2>
+
+  <!-- Listado de Productos -->
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let producto of productos">
+      <div class="card h-100"> 
+        <img [src]="producto.img" class="card-img-top" alt="{{ producto.nombre }}">
+        <div class="card-body d-flex flex-column"> 
+          <h5 class="card-title">{{ producto.nombre }}</h5>
+          <p class="card-text">{{ producto.descripcion }}</p>
+          <p class="card-text">Precio: {{ producto.precio | currency:'USD':'symbol' }}</p>
+          <button class="btn btn-primary mt-auto" (click)="agregarAlCarrito(producto)">Agregar al Carrito</button> <!-- mt-auto para empujar al fondo -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botón para mostrar carrito -->
+  <div class="text-center mt-4">
+    <button class="btn btn-success" (click)="abrirModalCarrito()" aria-label="Mostrar Carrito">
+      Carrito <i class="bi bi-cart3"></i> <!-- Icono de carrito -->
+    </button>
+  </div>
+
+  <!-- Modal del Carrito  -->
+  <div *ngIf="mostrarCarrito"
+       class="modal fade show d-block"
+       tabindex="-1"
+       role="dialog"
+       aria-modal="true"
+       style="background-color: rgba(0,0,0,0.5);"> <!-- Fondo semi-transparente -->
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Carrito de Compras</h5>
+          <button type="button" class="btn-close" aria-label="Close" (click)="cerrarModalCarrito()"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Lista de items en el carrito -->
+          <ul class="list-group mb-3"> 
+            <!-- Mensaje si el carrito está vacío -->
+            <li *ngIf="carrito.length === 0" class="list-group-item">
+              El carrito está vacío.
+            </li>
+            <!-- Items del carrito -->
+            <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let item of carrito">
+              <span>{{ item.nombre }} - {{ item.precio | currency:'USD':'symbol' }}</span>
+              <!-- Botón para quitar item -->
+              <!-- <button class="btn btn-sm btn-danger" (click)="quitarDelCarrito(item)">Quitar</button> -->
+            </li>
+          </ul>
+          <!-- Total del carrito (solo si hay items) -->
+          <h4 *ngIf="carrito.length > 0" class="mt-3 text-end"> <!-- Alineado a la derecha -->
+            Total: {{ totalCarrito | currency:'USD':'symbol' }}
+          </h4>
+        </div>
+        <div class="modal-footer">
+          <!-- *** NUEVO BOTÓN "VACIAR CARRITO" *** -->
+          <!-- <button type="button"
+                  class="btn btn-danger me-auto" 
+                  (click)="vaciarCarrito()"
+                  [disabled]="carrito.length === 0">
+            Vaciar Carrito
+          </button> -->
+          <!-- *** FIN NUEVO BOTÓN *** -->
+
+          <button type="button" class="btn btn-secondary" (click)="cerrarModalCarrito()">Cerrar</button>
+          <!-- Botón Pagar con acción y deshabilitado si el carrito está vacío -->
+          <button type="button"
+                  class="btn btn-primary"
+                  (click)="realizarPago()"
+                  [disabled]="carrito.length === 0">
+            Pagar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
